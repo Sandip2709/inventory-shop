@@ -1,0 +1,7 @@
+Elastic Beanstalk deployment
+1. Zip the CONTENTS of this folder (app.py, Procfile, requirements.txt, templates/, static/ at ZIP root).
+2. Upload ZIP using Elastic Beanstalk > Environment > Upload and deploy.
+3. Application health endpoint: /health
+4. Initial login: admin / Admin@12345. Change this immediately for any public deployment. Set SECRET_KEY and INITIAL_ADMIN_PASSWORD environment variables.
+5. Set DATABASE_URL to a supported PostgreSQL URL to use RDS. This package defaults to SQLite if DATABASE_URL is absent. SQLite on an ephemeral EB instance is not durable across replacement/redeploys.
+6. Storefront orders update stock but do not collect online payments. Images seeded from Unsplash require internet access; uploaded product images are stored in static/uploads.
